@@ -5,6 +5,8 @@ The sources are Markdown files in `content/`. A dependency-free Python generator
 turns them into a static site in `site/`. Every example runs as a test under
 Guile 3.0 and chibi-scheme.
 
+The site is published at <https://alexanderpolyakov.github.io/scheme-docs/>.
+
 ```
 make            # build site/ (open site/index.html; no server needed)
 make test       # run all examples on Guile and Chibi
@@ -15,6 +17,13 @@ make serve      # http://localhost:8000
 ```
 
 Requirements: Python 3.9+, `guile` 3.0, `chibi-scheme` 0.12 (for tests only).
+
+## Publishing
+
+Every push to `master` triggers `.github/workflows/pages.yml`, which runs the
+lint and a strict build and then deploys `site/` to GitHub Pages. The examples
+are not run in CI because they need Guile and chibi, so run `make test` before
+pushing.
 
 ## Layout
 
